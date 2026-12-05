@@ -8,10 +8,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import java.util.List;
 
-/**
- * Auto2 - Revised Autonomous for BioBuzz 2026.
- * Derived from oldAuto and updated with TeleOp1 hardware configuration.
- */
 @Autonomous(name = "Auto2")
 public class Auto2 extends LinearOpMode {
 

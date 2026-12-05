@@ -20,20 +20,9 @@ private DcMotor motor0;
         // Initialize HuskyLens using your exact hardware map name
         huskyLens = hardwareMap.get(HuskyLens.class, "huskyLens");
         motor0 = hardwareMap.get(DcMotor.class, "motor0");
-
-        /*
-         * Set up a rate limiter so we don't spam the I2C bus too quickly.
-         * This forces the code to wait 1 second between reads solely for human visibility.
-         */
         Deadline rateLimit = new Deadline(READ_PERIOD, TimeUnit.SECONDS);
         rateLimit.expire(); // Force immediate execution on the first loop pass
 
-        /*
-         * Select your starting algorithm here. Common examples:
-         * HuskyLens.Algorithm.COLOR_RECOGNITION
-         * HuskyLens.Algorithm.TAG_RECOGNITION
-         * HuskyLens.Algorithm.OBJECT_RECOGNITION
-         */
         huskyLens.selectAlgorithm(HuskyLens.Algorithm.TAG_RECOGNITION);
 
         telemetry.addData("Status", "Initialized. HuskyLens ready.");
