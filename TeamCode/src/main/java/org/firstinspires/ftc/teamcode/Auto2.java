@@ -15,6 +15,13 @@ import java.util.List;
 @Autonomous(name = "Auto2")
 public class Auto2 extends LinearOpMode {
 
+    //conf
+    // AI Model classes: "Yellow" (Pollen), "Blue" (Nectar), "Red" (Nectar)
+    private static final String TARGET_OBJECT_CLASS = "Yellow"; 
+    
+    // AprilTag IDs:  20 for Blue Alliance, 24 for Red Alliance
+    private static final int TARGET_APRIL_TAG_ID = 20; 
+
     //hardware
     private DcMotor launcher;
     private DcMotor intake;
@@ -22,20 +29,14 @@ public class Auto2 extends LinearOpMode {
     private DcMotor rightRearWheel;
     private Limelight3A limelight;
 
-    //tune this stuff
+    // Tuning Constants
     private static final double DRIVE_SPEED = 0.4;
     private static final double TURN_SPEED = 0.15;
     private static final double STEER_GAIN = 0.05;
     private static final double INTAKE_POWER = 1.0;
-
-    // ta threshold: when ta exceeds this value the object (pollen/nectar) is close
     private static final double OBJECT_CLOSE_TA = 4.0;
-
-    // After stopping, robot drives blind this many milliseconds to reach the object:
     private static final long BLIND_DRIVE_MS = 3500;
 
-    private static final int TAG_ID_BLUE = 20;
-    private static final int TAG_ID_RED = 24;
     private static final double AT_STOP_TA = 0.5; // ta value = ~3 ft from tag
     private static final double AT_DRIVE_SPEED = 0.35;
     private static final double AT_TURN_SPEED = 0.25;
@@ -109,15 +110,34 @@ public class Auto2 extends LinearOpMode {
                 // No target — spin slowly to search
                 leftRearWheel.setPower(TURN_SPEED * 1.5);
                 rightRearWheel.setPower(-(TURN_SPEED * 1.5));
-                telemetry.addData("Phase 1", "Searching for Pollen/Nectar...");
+                telemetry.addData("Phase 1", "Searching for " + TARGET_OBJECT_CLASS + "...");
                 telemetry.update();
                 continue;
             }
 
-            double tx = result.getTx(); // horizontal offset
-            double ta = result.getTa(); // target area (distance proxy)
+            // Iterate through detector results to find the target class
+            List<LLResultTypes.DetectorResult> detectorResults = result.getDetectorResults();
+            LLResultTypes.DetectorResult target = null;
+            for (LLResultTypes.DetectorResult dr : detectorResults) {
+                if (dr.getClassName().equalsIgnoreCase(TARGET_OBJECT_CLASS)) {
+                    target = dr;
+                    break;
+                }
+            }
 
-            telemetry.addData("Phase 1", "Tracking | tx= " + tx + " ta= " + ta);
+            if (target == null) {
+                // Target class not found in current results — spin slowly to search
+                leftRearWheel.setPower(TURN_SPEED * 1.5);
+                rightRearWheel.setPower(-(TURN_SPEED * 1.5));
+                telemetry.addData("Phase 1", "Looking for " + TARGET_OBJECT_CLASS + "...");
+                telemetry.update();
+                continue;
+            }
+
+            double tx = target.getTargetXDegrees();
+            double ta = target.getTargetArea();
+
+            telemetry.addData("Phase 1", "Tracking " + TARGET_OBJECT_CLASS + " | tx= " + tx + " ta= " + ta);
             telemetry.update();
 
             // Steer toward target
@@ -165,9 +185,9 @@ public class Auto2 extends LinearOpMode {
             if (result != null && result.isValid()) {
                 List<LLResultTypes.FiducialResult> tags = result.getFiducialResults();
                 for (LLResultTypes.FiducialResult tag : tags) {
-                    if (tag.getFiducialId() == TAG_ID_BLUE) {
+                    if (tag.getFiducialId() == TARGET_APRIL_TAG_ID) {
                         tagFound = true;
-                        telemetry.addData("Phase 3", "Found the target tag!");
+                        telemetry.addData("Phase 3", "Found tag ID " + TARGET_APRIL_TAG_ID);
                         break;
                     }
                 }
@@ -180,7 +200,7 @@ public class Auto2 extends LinearOpMode {
 
             leftRearWheel.setPower(AT_TURN_SPEED * 2);
             rightRearWheel.setPower(-(AT_TURN_SPEED * 2));
-            telemetry.addData("Phase 3", "Spinning to find tag...");
+            telemetry.addData("Phase 3", "Spinning to find tag " + TARGET_APRIL_TAG_ID + "...");
             telemetry.update();
         }
 
@@ -195,7 +215,7 @@ public class Auto2 extends LinearOpMode {
             List<LLResultTypes.FiducialResult> tags = result.getFiducialResults();
             LLResultTypes.FiducialResult target = null;
             for (LLResultTypes.FiducialResult tag : tags) {
-                if (tag.getFiducialId() == TAG_ID_BLUE) {
+                if (tag.getFiducialId() == TARGET_APRIL_TAG_ID) {
                     target = tag;
                     break;
                 }
@@ -207,7 +227,7 @@ public class Auto2 extends LinearOpMode {
             }
 
             double tx = target.getTargetXDegrees();
-            double ta = result.getTa();
+            double ta = target.getTargetArea(); // Use individual target area if available
 
             if (ta >= AT_STOP_TA) {
                 stopDrive();
