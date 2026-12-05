@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
-@Autonomous(name = "tripperofballs (Blocks to Java)")
-public class tripperofballs extends LinearOpMode {
+@Autonomous(name = "tripperofball (Blocks to Java)")
+public class tripperofball extends LinearOpMode {
 
 
     private DcMotor motor00;

@@ -1,6 +1,6 @@
 // Nathan Vythylingam 12/5/26
 For TeleOp:
-will follow naming scheme "TeleOp1", "TeleOp2"\
+will follow naming scheme "TeleOp1", "TeleOp2"
 Comp finalized auto will be "TeleComp"
 
 For Auto:
