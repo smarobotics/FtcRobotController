@@ -15,11 +15,11 @@ public class TeleComp extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        intake = hardwareMap.get(DcMotor.class, "motor00");
-        launcher = hardwareMap.get(DcMotor.class, "motor03");
+        launcher = hardwareMap.get(DcMotor.class, "motor00");
+        intake = hardwareMap.get(DcMotor.class, "motor03");
         leftRearWheel = hardwareMap.get(DcMotor.class, "motor01");
         rightRearWheel = hardwareMap.get(DcMotor.class, "motor02");
-        next = hardwareMap.get(DcMotor.class, "motor05");
+        next = hardwareMap.get(DcMotor.class, "motor04");
 
         // motor05rand = hardwareMap.get(DcMotor.class, "motor05");
         //
@@ -33,23 +33,32 @@ public class TeleComp extends LinearOpMode {
         while (opModeIsActive()) {
             leftRearWheel.setPower(gamepad1.right_stick_x);
             rightRearWheel.setPower(gamepad1.left_stick_x);
-            if (gamepad1.circle) {
-                next.setPower(1.0);
+            if (gamepad2.circle) {
+                intake.setPower(1.0);
             }
-            if (gamepad1.square) {
+            if (gamepad2.square) {
+                intake.setPower(-1.0);
+            }
+            if (gamepad2.cross) {
+                intake.setPower(0.0);
+            }
+            if (gamepad2.dpad_right) {
                 next.setPower(-1.0);
             }
-            if (gamepad1.cross) {
+            if (gamepad2.dpad_left) {
+                next.setPower(1.0);
+            }
+            if (gamepad2.dpad_down) {
                 next.setPower(0.0);
             }
-            if (gamepad1.left_trigger > 0) {
-                launcher.setPower(gamepad1.left_trigger);
+            if (gamepad2.left_trigger > 0) {
+                launcher.setPower(gamepad2.left_trigger);
             }
-            else if (gamepad1.right_trigger > 0) {
-                launcher.setPower(-gamepad1.right_trigger);
+            else if (gamepad2.right_trigger > 0) {
+                launcher.setPower(-gamepad2.right_trigger);
             }
             else {
-                launcher.setPower(0.0); // Stop
+                launcher.setPower(0.0);
             }
         }
 
