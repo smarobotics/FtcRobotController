@@ -31,9 +31,9 @@ public class TeleOp2 extends LinearOpMode {
         //
         waitForStart();
         while (opModeIsActive()) {
-            leftRearWheel.setPower(gamepad1.right_stick_x);
+            //leftRearWheel.setPower(gamepad1.right_stick_x);
             leftFrontWheel.setPower(gamepad1.right_stick_x);
-            rightRearWheel.setPower(gamepad1.left_stick_x);
+            //rightRearWheel.setPower(gamepad1.left_stick_x);
             rightFrontWheel.setPower(gamepad1.left_stick_x);
             //if (gamepad2.circle) {
             //    intake.setPower(1.0);
