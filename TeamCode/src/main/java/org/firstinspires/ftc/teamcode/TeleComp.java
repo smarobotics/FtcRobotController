@@ -21,8 +21,7 @@ public class TeleComp extends LinearOpMode {
         rightRearWheel = hardwareMap.get(DcMotor.class, "motor02");
         next = hardwareMap.get(DcMotor.class, "motor04");
 
-        // motor05rand = hardwareMap.get(DcMotor.class, "motor05");
-        //
+        
         intake.setDirection(DcMotor.Direction.REVERSE);
         launcher.setDirection(DcMotor.Direction.REVERSE);
         rightRearWheel.setDirection(DcMotor.Direction.FORWARD);
