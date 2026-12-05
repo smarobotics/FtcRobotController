@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
-@Autonomous(name = "tripperofball (Blocks to Java)")
+@Autonomous(name = "tripperofball")
 public class tripperofball extends LinearOpMode {
 
 
@@ -27,11 +27,11 @@ public class tripperofball extends LinearOpMode {
         waitForStart();
         if (opModeIsActive()) {
             while (opModeIsActive()) {
-                motor02.setPower(JavaUtil.randomInt(-1, 1));
-                motor01.setPower(JavaUtil.randomInt(-1, 1));
-                motor03.setPower(JavaUtil.randomInt(-1, 1));
-                motor04.setPower(JavaUtil.randomInt(-1, 1));
-                motor00.setPower(JavaUtil.randomInt(-1,1));
+                motor02.setPower(JavaUtil.randomInt(0, 1));
+                motor01.setPower(JavaUtil.randomInt(0, 1));
+                motor03.setPower(JavaUtil.randomInt(0, 1));
+                motor04.setPower(JavaUtil.randomInt(0, 1));
+                motor00.setPower(JavaUtil.randomInt(0,1));
             }
         }
     }

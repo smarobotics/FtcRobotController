@@ -243,6 +243,7 @@ public class Auto2 extends LinearOpMode {
     // PHASE 4 — Spin 180 degrees
     private void phase4_rotate180() {
         telemetry.addData("Phase 4", "Rotating to firing stance");
+
         leftRearWheel.setPower(ROTATE_POWER);
         rightRearWheel.setPower(-ROTATE_POWER);
         sleep(ROTATE_180_MS);
