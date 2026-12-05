@@ -26,7 +26,6 @@ public class tripperofballs extends LinearOpMode {
         motor02.setDirection(DcMotor.Direction.REVERSE);
         waitForStart();
         if (opModeIsActive()) {
-            motor01launcher.setPower(-1);
             while (opModeIsActive()) {
                 motor02.setPower(JavaUtil.randomInt(-1, 1));
                 motor01.setPower(JavaUtil.randomInt(-1, 1));
