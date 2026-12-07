@@ -32,23 +32,17 @@ public class TeleComp extends LinearOpMode {
         while (opModeIsActive()) {
             leftRearWheel.setPower(gamepad1.right_stick_x);
             rightRearWheel.setPower(gamepad1.left_stick_x);
-            if (gamepad2.circle) {
-                intake.setPower(-1.0);
-            }
-            if (gamepad2.square) {
-                intake.setPower(1.0);
-            }
-            if (gamepad2.cross) {
-                intake.setPower(0.0);
-            }
             if (gamepad2.dpad_right) {
                 next.setPower(-1.0);
+                intake.setPower(-1.0);
             }
             if (gamepad2.dpad_left) {
                 next.setPower(1.0);
+                intake.setPower(1.0);
             }
             if (gamepad2.dpad_down) {
                 next.setPower(0.0);
+                intake.setPower(0.0);
             }
             if (gamepad2.left_trigger > 0) {
                 launcher.setPower(gamepad2.left_trigger);
