@@ -16,18 +16,14 @@ public class TeleOpDR extends LinearOpMode {
         leftRearWheel = hardwareMap.get(DcMotor.class, "motor01");
         rightRearWheel = hardwareMap.get(DcMotor.class, "motor02");
 
-        // motor05rand = hardwareMap.get(DcMotor.class, "motor05");
-        //
 
-        rightRearWheel.setDirection(DcMotor.Direction.REVERSE);
+        rightRearWheel.setDirection(DcMotor.Direction.FORWARD);
         leftRearWheel.setDirection(DcMotor.Direction.FORWARD);
 
-        //
         waitForStart();
         while (opModeIsActive()) {
             leftRearWheel.setPower(gamepad1.right_stick_x);
             rightRearWheel.setPower(gamepad1.left_stick_x);
-
         }
 
     }

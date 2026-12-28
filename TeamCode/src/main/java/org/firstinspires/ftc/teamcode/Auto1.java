@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -20,7 +19,7 @@ public class Auto1 extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        // Hardware Mapping - Matching TeleOp1 configuration
+        //Hardware Mapping - Matching TeleOp1 configuration
         launcher = hardwareMap.get(DcMotor.class, "motor00");
         leftRearWheel = hardwareMap.get(DcMotor.class, "motor01");
         rightRearWheel = hardwareMap.get(DcMotor.class, "motor02");

@@ -11,39 +11,27 @@ public class TeleComp extends LinearOpMode {
     private DcMotor intake;
     private DcMotor leftRearWheel;
     private DcMotor rightRearWheel;
-    private DcMotor next;
+    private DcMotor launcher2;
 
     @Override
     public void runOpMode() {
         launcher = hardwareMap.get(DcMotor.class, "motor00");
-        intake = hardwareMap.get(DcMotor.class, "motor03");
+        launcher2 = hardwareMap.get(DcMotor.class, "motor04");
         leftRearWheel = hardwareMap.get(DcMotor.class, "motor01");
         rightRearWheel = hardwareMap.get(DcMotor.class, "motor02");
-        next = hardwareMap.get(DcMotor.class, "motor04");
-
-        
+        intake = hardwareMap.get(DcMotor.class, "motor03");
+        //
         intake.setDirection(DcMotor.Direction.REVERSE);
-        launcher.setDirection(DcMotor.Direction.REVERSE);
+        launcher.setDirection(DcMotor.Direction.FORWARD);
+        launcher2.setDirection(DcMotor.Direction.FORWARD);
         rightRearWheel.setDirection(DcMotor.Direction.FORWARD);
         leftRearWheel.setDirection(DcMotor.Direction.FORWARD);
-        next.setDirection(DcMotor.Direction.FORWARD);
         //
         waitForStart();
         while (opModeIsActive()) {
             leftRearWheel.setPower(gamepad1.right_stick_x);
             rightRearWheel.setPower(gamepad1.left_stick_x);
-            if (gamepad2.dpad_right) {
-                next.setPower(-1.0);
-                intake.setPower(-1.0);
-            }
-            if (gamepad2.dpad_left) {
-                next.setPower(1.0);
-                intake.setPower(1.0);
-            }
-            if (gamepad2.dpad_down) {
-                next.setPower(0.0);
-                intake.setPower(0.0);
-            }
+            //
             if (gamepad2.left_trigger > 0) {
                 launcher.setPower(gamepad2.left_trigger);
             }
@@ -53,7 +41,15 @@ public class TeleComp extends LinearOpMode {
             else {
                 launcher.setPower(0.0);
             }
-        }
+            if (gamepad2.left_trigger > 0) {
+                launcher2.setPower(gamepad2.left_trigger);
+            }
+            else if (gamepad2.right_trigger > 0) {
+                launcher2.setPower(-gamepad2.right_trigger);
+            }
+            else {
+                launcher2.setPower(0.0);
+            }
 
     }
 }
